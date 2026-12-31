@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piripiri Alerta — Monitoramento Urbano Colaborativo</title>
+
+  <!-- Tipografia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet CSS (CDN) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <!-- Estilos do projeto -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"></path>
+            <circle cx="12" cy="11" r="2.5"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Piripiri Alerta</h1>
+          <p class="brand-subtitle">Piripiri - PI &bull; Monitoramento Urbano Colaborativo</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="live-badge">
+          <span class="live-dot" aria-hidden="true"></span>
+          Mapa Interativo Ativo
+        </span>
+        <a href="#secao-cadastro" class="btn btn-primary">Nova Ocorrência</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Cards de indicadores -->
+    <section class="kpi-section" aria-label="Indicadores de ocorrências">
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Total de Ocorrências</span>
+            <span class="kpi-icon kpi-icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12h18M3 6h18M3 18h18"></path>
+              </svg>
+            </span>
+          </div>
+          <p class="kpi-value">6</p>
+          <p class="kpi-meta">Registradas em 6 bairros</p>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Em Aberto</span>
+            <span class="kpi-icon kpi-icon-red" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </span>
+          </div>
+          <p class="kpi-value">2</p>
+          <p class="kpi-meta">Aguardando triagem</p>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Em Análise / Andamento</span>
+            <span class="kpi-icon kpi-icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15 14"></polyline>
+              </svg>
+            </span>
+          </div>
+          <p class="kpi-value">3</p>
+          <p class="kpi-meta">Equipes acionadas</p>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Resolvidas</span>
+            <span class="kpi-icon kpi-icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </span>
+          </div>
+          <p class="kpi-value">1</p>
+          <p class="kpi-meta">Atendimento concluído</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Área principal: Mapa + Barra lateral de ocorrências -->
+    <section class="dashboard-grid" aria-label="Mapa e lista de ocorrências">
+      <!-- Mapa -->
+      <div class="panel map-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Mapa de Ocorrências</h2>
+            <p class="panel-subtitle">Piripiri - PI &bull; Clique nos marcadores para ver detalhes</p>
+          </div>
+          <div class="map-legend" aria-label="Legenda de status">
+            <span class="legend-item"><i class="dot dot-red"></i>Aberta</span>
+            <span class="legend-item"><i class="dot dot-amber"></i>Em análise / andamento</span>
+            <span class="legend-item"><i class="dot dot-green"></i>Resolvida</span>
+          </div>
+        </div>
+
+        <div class="map-wrapper">
+          <div id="map" role="region" aria-label="Mapa interativo de ocorrências em Piripiri"></div>
+        </div>
+      </div>
+
+      <!-- Barra lateral com lista de ocorrências -->
+      <aside class="panel sidebar-panel" aria-label="Lista de ocorrências recentes">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Ocorrências Recentes</h2>
+            <p class="panel-subtitle">Registros demonstrativos nos bairros</p>
+          </div>
+          <span class="count-pill">6 itens</span>
+        </div>
+
+        <div class="occurrences-list" id="lista-ocorrencias">
+          <article class="occurrence-card">
+            <div class="occurrence-top">
+              <span class="badge badge-amber">Em análise</span>
+              <span class="occurrence-date">12/05/2026</span>
+            </div>
+            <h3 class="occurrence-title">Buraco no asfalto em cruzamento movimentado</h3>
+            <p class="occurrence-meta">Centro &bull; Infraestrutura</p>
+          </article>
+
+          <article class="occurrence-card">
+            <div class="occurrence-top">
+              <span class="badge badge-red">Aberta</span>
+              <span class="occurrence-date">11/05/2026</span>
+            </div>
+            <h3 class="occurrence-title">Luminária apagada em trecho residencial</h3>
+            <p class="occurrence-meta">Floresta &bull; Iluminação Pública</p>
+          </article>
+
+          <article class="occurrence-card">
+            <div class="occurrence-top">
+              <span class="badge badge-amber">Em andamento</span>
+              <span class="occurrence-date">10/05/2026</span>
+            </div>
+            <h3 class="occurrence-title">Vazamento de água na rede pública</h3>
+            <p class="occurrence-meta">Paciência &bull; Saneamento</p>
+          </article>
+
+          <article class="occurrence-card">
+            <div class="occurrence-top">
+              <span class="badge badge-red">Aberta</span>
+              <span class="occurrence-date">09/05/2026</span>
+            </div>
+            <h3 class="occurrence-title">Acúmulo irregular de entulho em esquina</h3>
+            <p class="occurrence-meta">Prado &bull; Limpeza Urbana</p>
+          </article>
+
+          <article class="occurrence-card">
+            <div class="occurrence-top">
+              <span class="badge badge-green">Resolvida</span>
+              <span class="occurrence-date">08/05/2026</span>
+            </div>
+            <h3 class="occurrence-title">Faixa de pedestres desgastada próxima à escola</h3>
+            <p class="occurrence-meta">Caixa D'Água &bull; Trânsito</p>
+          </article>
+
+          <article class="occurrence-card">
+            <div class="occurrence-top">
+              <span class="badge badge-amber">Em análise</span>
+              <span class="occurrence-date">07/05/2026</span>
+            </div>
+            <h3 class="occurrence-title">Galho de árvore obstruindo passagem na calçada</h3>
+            <p class="occurrence-meta">São João &bull; Meio Ambiente</p>
+          </article>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Formulário visual de cadastro (sem lógica JS ainda) -->
+    <section id="secao-cadastro" class="panel form-panel" aria-labelledby="titulo-cadastro">
+      <div class="panel-header">
+        <div>
+          <h2 id="titulo-cadastro" class="panel-title">Registrar Nova Ocorrência</h2>
+          <p class="panel-subtitle">
+            Estrutura visual do formulário &mdash; funcionalidade de envio será conectada na próxima etapa.
+          </p>
+        </div>
+        <span class="tag-outline">Layout Visual</span>
+      </div>
+
+      <form class="occurrence-form" action="#" method="post" novalidate>
+        <div class="form-grid">
+          <div class="form-group form-group-wide">
+            <label for="titulo">Título da ocorrência</label>
+            <input
+              type="text"
+              id="titulo"
+              name="titulo"
+              placeholder="Ex.: Poste sem iluminação na praça do bairro"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="categoria">Categoria</label>
+            <select id="categoria" name="categoria">
+              <option value="">Selecione uma categoria</option>
+              <option value="Infraestrutura">Infraestrutura</option>
+              <option value="Iluminação Pública">Iluminação Pública</option>
+              <option value="Saneamento">Saneamento</option>
+              <option value="Limpeza Urbana">Limpeza Urbana</option>
+              <option value="Trânsito">Trânsito</option>
+              <option value="Meio Ambiente">Meio Ambiente</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="bairro">Bairro</label>
+            <select id="bairro" name="bairro">
+              <option value="">Selecione o bairro</option>
+              <option value="Centro">Centro</option>
+              <option value="Floresta">Floresta</option>
+              <option value="Paciência">Paciência</option>
+              <option value="Prado">Prado</option>
+              <option value="Caixa D'Água">Caixa D'Água</option>
+              <option value="São João">São João</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="gravidade">Gravidade</label>
+            <select id="gravidade" name="gravidade">
+              <option value="">Selecione o nível</option>
+              <option value="Alta">Alta</option>
+              <option value="Média">Média</option>
+              <option value="Baixa">Baixa</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="referencia">Ponto de referência</label>
+            <input
+              type="text"
+              id="referencia"
+              name="referencia"
+              placeholder="Ex.: Próximo à quadra esportiva"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="latitude">Latitude</label>
+            <input
+              type="text"
+              id="latitude"
+              name="latitude"
+              placeholder="-4.2733"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="longitude">Longitude</label>
+            <input
+              type="text"
+              id="longitude"
+              name="longitude"
+              placeholder="-41.7769"
+            />
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="descricao">Descrição detalhada</label>
+            <textarea
+              id="descricao"
+              name="descricao"
+              rows="3"
+              placeholder="Descreva o problema observado sem incluir dados pessoais sensíveis..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="reset" class="btn btn-secondary">Limpar campos</button>
+          <button type="button" class="btn btn-primary" title="Cadastro será ativado na próxima etapa">
+            Cadastrar Ocorrência
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>Piripiri Alerta</strong> &bull; Estrutura base para monitoramento cidadão em Piripiri - PI.</p>
+      <p>Dados fictícios para fins de demonstração.</p>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS (CDN) -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <!-- Dados fictícios e inicialização do mapa -->
+  <script src="js/data.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>
