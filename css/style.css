@@ -291,10 +291,75 @@ body {
   color: var(--text-muted);
 }
 
+/* Barra de filtros */
+.filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.25rem;
+  padding: 1rem 1.25rem;
+}
+
+.filters-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.filters-subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.filters-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 175px;
+}
+
+.filter-field label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.filter-field select {
+  padding: 0.52rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.86rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-field select:focus {
+  outline: none;
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+.btn-clear-filters {
+  padding: 0.52rem 0.9rem;
+  font-size: 0.84rem;
+}
+
 /* Grade Mapa + Barra Lateral */
 .dashboard-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+  grid-template-columns: minmax(0, 1.55fr) minmax(350px, 1fr);
   gap: 1.25rem;
   align-items: stretch;
 }
@@ -341,14 +406,14 @@ body {
 
 .map-wrapper {
   flex: 1;
-  min-height: 490px;
+  min-height: 520px;
   position: relative;
 }
 
 #map {
   width: 100%;
   height: 100%;
-  min-height: 490px;
+  min-height: 520px;
   z-index: 1;
 }
 
@@ -356,7 +421,7 @@ body {
 .sidebar-panel {
   display: flex;
   flex-direction: column;
-  max-height: 590px;
+  max-height: 640px;
 }
 
 .count-pill {
@@ -415,6 +480,125 @@ body {
   margin: 0.35rem 0 0;
   font-size: 0.8rem;
   color: var(--text-secondary);
+}
+
+/* Ações operacionais nos cards */
+.occurrence-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--border-color);
+}
+
+.status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.28rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-card:hover {
+  border-color: var(--brand-accent);
+  color: var(--text-primary);
+}
+
+.btn-status-red.is-active {
+  background-color: var(--status-red-bg);
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+.btn-status-amber.is-active {
+  background-color: var(--status-amber-bg);
+  border-color: #fcd34d;
+  color: #b45309;
+}
+
+.btn-status-green.is-active {
+  background-color: var(--status-green-bg);
+  border-color: #86efac;
+  color: #15803d;
+}
+
+.btn-delete {
+  border-color: #fecaca;
+  color: #b91c1c;
+  background-color: #fff5f5;
+}
+
+.btn-delete:hover {
+  background-color: var(--status-red);
+  border-color: var(--status-red);
+  color: #ffffff;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.empty-state-title {
+  margin: 0 0 0.3rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.empty-state-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Mensagem de feedback do formulário */
+.form-feedback {
+  margin: 1rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.form-feedback--success {
+  background-color: var(--status-green-bg);
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.form-feedback--error {
+  background-color: var(--status-red-bg);
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.form-feedback--info {
+  background-color: var(--brand-soft);
+  color: #075985;
+  border: 1px solid #7dd3fc;
 }
 
 /* Badges */
@@ -647,6 +831,20 @@ body {
   .form-actions {
     flex-direction: column-reverse;
     align-items: stretch;
+  }
+
+  .filters-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-field {
+    min-width: 100%;
   }
 }
 
